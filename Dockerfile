@@ -3,7 +3,7 @@ FROM php:8.5-cli
 
 # 1. Install fast PHP extensions using mlocati
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
-RUN install-php-extensions pdo_mysql mbstring exif pcntl bcmath gd sockets
+RUN install-php-extensions pdo_mysql pdo_pgsql pgsql mbstring exif pcntl bcmath gd sockets
 
 # 2. Install system dependencies (Nginx, Supervisor, Node.js v22)
 RUN apt-get update && apt-get install -y \
